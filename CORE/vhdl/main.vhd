@@ -3,6 +3,8 @@
 --
 -- Wrapper for the MiSTer core that runs exclusively in the core's clock domanin
 --
+-- SAM Coupe para MEGA65: envuelve sam_core (derivado del core de MiSTer de Sorgelig)
+--
 -- MiSTer2MEGA65 done by sy2002 and MJoergen in 2022 and licensed under GPL v3
 ----------------------------------------------------------------------------------
 
@@ -68,60 +70,83 @@ end entity main;
 
 architecture synthesis of main is
 
--- @TODO: Remove these demo core signals
-signal keyboard_n          : std_logic_vector(79 downto 0);
+   -- El nucleo del SAM Coupe esta en SystemVerilog (CORE/samcoupe/sam_core.sv)
+   component sam_core is
+      port (
+         clk_sys        : in  std_logic;
+         reset_i        : in  std_logic;
+         cpu_speed_i    : in  std_logic_vector(2 downto 0);
+         zx_speed_i     : in  std_logic_vector(1 downto 0);
+         ce_pix_o       : out std_logic;
+         ce_pix2x_o     : out std_logic;
+         video_r_o      : out std_logic_vector(7 downto 0);
+         video_g_o      : out std_logic_vector(7 downto 0);
+         video_b_o      : out std_logic_vector(7 downto 0);
+         video_hs_o     : out std_logic;
+         video_vs_o     : out std_logic;
+         video_hblank_o : out std_logic;
+         video_vblank_o : out std_logic;
+         audio_l_o      : out std_logic_vector(15 downto 0);
+         audio_r_o      : out std_logic_vector(15 downto 0);
+         kbd_row_o      : out std_logic_vector(7 downto 0);
+         key_data_i     : in  std_logic_vector(7 downto 0);
+         nmi_i          : in  std_logic;
+         joystick_0     : in  std_logic_vector(5 downto 0);
+         joystick_1     : in  std_logic_vector(5 downto 0)
+      );
+   end component;
+
+   signal reset            : std_logic;
+   signal kbd_row          : std_logic_vector(7 downto 0);
+   signal key_data         : std_logic_vector(7 downto 0);
+   signal nmi              : std_logic;
+   signal audio_l          : std_logic_vector(15 downto 0);
+   signal audio_r          : std_logic_vector(15 downto 0);
+   signal joy_0            : std_logic_vector(5 downto 0);
+   signal joy_1            : std_logic_vector(5 downto 0);
 
 begin
 
-   -- @TODO: Add the actual MiSTer core here
-   -- The demo core's purpose is to show a test image and to make sure, that the MiSTer2MEGA65 framework
-   -- can be synthesized and run stand-alone without an actual MiSTer core being there, yet
-   i_democore : entity work.democore
+   -- Pulsacion corta o larga del boton de reset: ambas reinician el SAM
+   reset <= reset_soft_i or reset_hard_i;
+
+   -- Formato de joystick de MiSTer: 0=derecha 1=izquierda 2=abajo 3=arriba 4=fuego 5=fuego 2
+   joy_0 <= '0' & not joy_1_fire_n_i & not joy_1_up_n_i & not joy_1_down_n_i & not joy_1_left_n_i & not joy_1_right_n_i;
+   joy_1 <= '0' & not joy_2_fire_n_i & not joy_2_up_n_i & not joy_2_down_n_i & not joy_2_left_n_i & not joy_2_right_n_i;
+
+   i_sam_core : sam_core
       port map (
-         clk_main_i           => clk_main_i,
+         clk_sys        => clk_main_i,
+         reset_i        => reset,
 
-         reset_i              => reset_soft_i or reset_hard_i,       -- long and short press of reset button mean the same
-         pause_i              => pause_i,
+         cpu_speed_i    => "000",         -- velocidad original
+         zx_speed_i     => "00",          -- modo ZX emulado
 
-         ball_col_rgb_i       => x"EE4020",                          -- ball color (RGB): orange
-         paddle_speed_i       => x"1",                               -- paddle speed is about 50 pixels / sec (due to 50 Hz)
+         -- 15 kHz PAL: 12 MHz de pixel antes del scandoubler y 24 MHz despues
+         ce_pix_o       => video_ce_o,
+         ce_pix2x_o     => video_ce_ovl_o,
+         video_r_o      => video_red_o,
+         video_g_o      => video_green_o,
+         video_b_o      => video_blue_o,
+         video_hs_o     => video_hs_o,
+         video_vs_o     => video_vs_o,
+         video_hblank_o => video_hblank_o,
+         video_vblank_o => video_vblank_o,
 
-         keyboard_n_i         => keyboard_n,                         -- move the paddle with the cursor left/right keys...
-         joy_up_n_i           => joy_1_up_n_i,                       -- ... or move the paddle with a joystick in port #1
-         joy_down_n_i         => joy_1_down_n_i,
-         joy_left_n_i         => joy_1_left_n_i,
-         joy_right_n_i        => joy_1_right_n_i,
-         joy_fire_n_i         => joy_1_fire_n_i,
+         audio_l_o      => audio_l,
+         audio_r_o      => audio_r,
 
-         vga_ce_o             => video_ce_o,
-         vga_red_o            => video_red_o,
-         vga_green_o          => video_green_o,
-         vga_blue_o           => video_blue_o,
-         vga_vs_o             => video_vs_o,
-         vga_hs_o             => video_hs_o,
-         vga_hblank_o         => video_hblank_o,
-         vga_vblank_o         => video_vblank_o,
+         kbd_row_o      => kbd_row,
+         key_data_i     => key_data,
+         nmi_i          => nmi,
 
-         audio_left_o         => audio_left_o,
-         audio_right_o        => audio_right_o
-      ); -- i_democore
+         joystick_0     => joy_0,
+         joystick_1     => joy_1
+      ); -- i_sam_core
 
-   -- On video_ce_o and video_ce_ovl_o: You have an important @TODO when porting a core:
-   -- video_ce_o: You need to make sure that video_ce_o divides clk_main_i such that it transforms clk_main_i
-   --             into the pixelclock of the core (means: the core's native output resolution pre-scandoubler)
-   -- video_ce_ovl_o: Clock enable for the OSM overlay and for sampling the core's (retro) output in a way that
-   --             it is displayed correctly on a "modern" analog input device: Make sure that video_ce_ovl_o
-   --             transforms clk_main_o into the post-scandoubler pixelclock that is valid for the target
-   --             resolution specified by VGA_DX/VGA_DY (globals.vhd)
-   -- video_retro15kHz_o: '1', if the output from the core (post-scandoubler) in the retro 15 kHz analog RGB mode.
-   --             Hint: Scandoubler off does not automatically mean retro 15 kHz on.
-   video_ce_ovl_o <= video_ce_o;
+   audio_left_o  <= signed(audio_l);
+   audio_right_o <= signed(audio_r);
 
-   -- @TODO: Keyboard mapping and keyboard behavior
-   -- Each core is treating the keyboard in a different way: Some need low-active "matrices", some
-   -- might need small high-active keyboard memories, etc. This is why the MiSTer2MEGA65 framework
-   -- lets you define literally everything and only provides a minimal abstraction layer to the keyboard.
-   -- You need to adjust keyboard.vhd to your needs
    i_keyboard : entity work.keyboard
       port map (
          clk_main_i           => clk_main_i,
@@ -130,13 +155,10 @@ begin
          key_num_i            => kb_key_num_i,
          key_pressed_n_i      => kb_key_pressed_n_i,
 
-         -- @TODO: Create the kind of keyboard output that your core needs
-         -- "example_n_o" is a low active register and used by the demo core:
-         --    bit 0: Space
-         --    bit 1: Return
-         --    bit 2: Run/Stop
-         example_n_o          => keyboard_n
+         -- Matriz del SAM Coupe
+         row_sel_i            => kbd_row,
+         key_data_o           => key_data,
+         nmi_o                => nmi
       ); -- i_keyboard
 
 end architecture synthesis;
-

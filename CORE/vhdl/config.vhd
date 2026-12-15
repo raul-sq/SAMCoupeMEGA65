@@ -76,25 +76,32 @@ type WHS_RECORD_ARRAY_TYPE is array (0 to WHS_RECORDS - 1) of WHS_RECORD_TYPE;
 
 constant SCR_WELCOME : string :=
 
-   "Name of the Demo Core Version 1.0\n" &
-   "MiSTer port done by Demo Author in 2022\n\n" &
+   "SAM Coupe para MEGA65 V0.1 (hito 1)\n" &
+   "Core MiSTer de Sorgelig, port 2026\n\n" &
 
    -- We are not insisting. But it would be nice if you gave us credit for MiSTer2MEGA65 by leaving these lines in
    "Powered by MiSTer2MEGA65 Version [WIP],\n" &
-   "done by sy2002 and MJoergen in 2022\n" &
+   "done by sy2002 and MJoergen in 2022\n\n" &
 
-   "\n\nEdit config.vhd to modify welcome screen.\n\n" &
-   "You can for example show the keyboard map.\n" &
-   "Look at this example for the Demo core:\n\n\n" &
+   "Sin disquetera todavia: solo BASIC.\n\n" &
 
-   "    Key                Demo core\n" &
-   "    " & CHR_LINE_10 & CHR_LINE_10 & CHR_LINE_10 & CHR_LINE_1 & CHR_LINE_1 & "\n" &
-   "    Left Cursor        Paddle left\n" &
-   "    Right Cursor       Paddle right\n" &
-   "    Space              Start game\n" &
-   "    Help               Options menu\n\n\n" &
+   "  MEGA65            SAM Coupe\n" &
+   "  " & CHR_LINE_10 & CHR_LINE_10 & CHR_LINE_10 & CHR_LINE_1 & CHR_LINE_1 & "\n" &
+   "  F1 F3 F5 F7       F1 F2 F3 F4\n" &
+   "  F9 F11 F13        F5 F6 F7\n" &
+   "  Libra, CLR/HOME   F8, F9\n" &
+   "  Asterisco         F0\n" &
+   "  MEGA              SYMBOL\n" &
+   "  ALT               EDIT\n" &
+   "  CTRL              CNTRL\n" &
+   "  ESC, RUN/STOP     ESC\n" &
+   "  INST/DEL          DELETE\n" &
+   "  Arroba            Comillas\n" &
+   "  Barra             INV\n" &
+   "  RESTORE           NMI\n" &
+   "  HELP              Menu de opciones\n\n" &
 
-   "\n\n    Press Space to continue.\n\n\n";
+   "  Pulsa Espacio para continuar.\n";
 
 constant HELP_1 : string :=
 
@@ -268,7 +275,7 @@ constant SEL_CORENAME      : std_logic_vector(15 downto 0) := x"0200";
 
 -- Currently this is only used in the debug console. Use the welcome screen and the
 -- help system to display the name and version of your core to the end user
-constant CORENAME          : string := "M2M DEMO CORE V1.0";
+constant CORENAME          : string := "SAM COUPE V0.1";
 
 --------------------------------------------------------------------------------------------------------------------
 -- "Help" menu / Options menu  (Selectors 0x0300 .. 0x0312): DO NOT TOUCH
