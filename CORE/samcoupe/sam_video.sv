@@ -24,6 +24,9 @@
 //  - El modulo pasa a llamarse sam_video.
 //
 
+// Otros ficheros del proyecto dejan activo `default_nettype none; aqui se restablece.
+`default_nettype wire
+
 `timescale 1ns / 1ps
 
 module sam_video
