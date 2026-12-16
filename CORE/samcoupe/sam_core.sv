@@ -165,6 +165,8 @@ end
 localparam logic [4:0] cpu_max[6] = '{26, 15, 15, 9, 7, 3};
 localparam logic [4:0] cpu_mid[6] = '{13,  8,  8, 5, 4, 2};
 
+wire  [4:0] hid_data;
+
 // Contadores del divisor de reloj (en el original eran variables locales del always)
 reg [3:0] counter = 0;
 reg [3:0] psg_div = 0;
@@ -537,7 +539,7 @@ sam_video video
 assign key_data = key_data_i;
 
 assign kjoy_sel = (addr[7:0] == 'h1F);
-wire  [4:0] hid_data = key_data[4:0]
+assign hid_data = key_data[4:0]
 	& (addr[12] ? 5'b11111 : ~{joystick_0[1],  joystick_0[0], joystick_0[2], joystick_0[3], joystick_0[4] | joystick_0[5]})
 	& (addr[11] ? 5'b11111 : ~{joystick_1[4] | joystick_1[5], joystick_1[3], joystick_1[2], joystick_1[0],  joystick_1[1]});
 

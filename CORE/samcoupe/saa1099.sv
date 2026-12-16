@@ -396,7 +396,16 @@ module saa1099_output_mixer
 	output reg [7:0] out
 );
 
-wire [17:0] o = 18'd91 * ({1'b0,in0} + {1'b0,in1});
+// Port a MEGA65: se registran las entradas del mezclador. A 96 MHz el camino desde los
+// generadores de envolvente hasta el multiplicador no cabia en un ciclo (WNS -0,37 ns).
+// Solo retrasa el audio un ciclo de reloj (unos 10 ns).
+reg [10:0] in0_r, in1_r;
+always @(posedge clk_sys) begin
+	in0_r <= in0;
+	in1_r <= in1;
+end
+
+wire [17:0] o = 18'd91 * ({1'b0,in0_r} + {1'b0,in1_r});
 
 // Clean the audio.
 always @(posedge clk_sys) begin
