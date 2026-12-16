@@ -20,6 +20,9 @@
 //
 //============================================================================
 
+// Otros ficheros del proyecto dejan activo `default_nettype none; aqui se restablece.
+`default_nettype wire
+
 module sam_ram
 (
 	input             clk,
