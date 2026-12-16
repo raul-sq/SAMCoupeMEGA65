@@ -25,7 +25,9 @@
 // 'wire x[N] = ...' (sintaxis que solo admite Quartus) pasan a ser localparam.
 
 `timescale 1ns / 1ps
-`default_nettype none
+// El original usa `default_nettype none con puertos sin tipo de red explicito, algo que
+// Quartus admite y Vivado rechaza (Synth 8-6735). Se deja el valor por defecto.
+`default_nettype wire
 
 
 module saa1099
