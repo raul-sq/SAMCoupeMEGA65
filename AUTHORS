@@ -1,42 +1,40 @@
-YOUR PROJECT NAME for MEGA65 aka GITHUB REPO SHORT NAME
-=======================================================
+SAM Coupé for MEGA65 aka SAMCoupeMEGA65
+=======================================
 
-done in YEAR by YOUR NAME
+done in 2026 by Raúl Santos Quirós
 
-YOUR WEBSITE
-YOUR GITHUB SITE
+https://github.com/raul-sq/SAMCoupeMEGA65
+https://github.com/raul-sq
 
-REPO SHORT NAME is licensed under the terms of GNU/GPL v3, for more information please read the file LICENSE
-Parts of REPO SHORT NAME are licensed under other Free-software licenses as described in the source code
+SAMCoupeMEGA65 is licensed under the terms of GNU/GPL v3, for more information please read the file LICENSE
+Parts of SAMCoupeMEGA65 are licensed under other Free-software licenses as described in the source code
 
-GITHUB REPO SHORT NAME:
------------------------
+SAMCoupeMEGA65:
+---------------
 
-  GITHUB REPO SHORT NAME is a port of MISTER'S REPO SHORT NAME
+  Author of the port:
+      * Raúl Santos Quirós
+
+  Contributor:
+      * Claude (Anthropic)
+
+  SAMCoupeMEGA65 is a port of SAM-Coupe_MiSTer
       done by the MiSTer Development Team
-      Original GitHub Repository: https://github.com/MiSTer-devel/MISTER-REPO-LINK
+      Original GitHub Repository: https://github.com/MiSTer-devel/SAM-Coupe_MiSTer
       Significant contributors:
-      * NAME THE MAIN
-      * CONTRIBUTORS
-      * ON MiSTer's SIDE
+      * Sorgelig (SAM Coupé core, video, SAA1099)
 
-  MISTER'S REPO SHORT NAME is a port of MiST's MiST NAME/OTHER SOURCE IN CASE MiSTer ported it from MIST/OTHER SOURCE
-      done by the MiST Development Team
-      Original GitHub Repository: https://github.com/mist-devel/MIST-REPO-LINK OR OTHER SOURCE
-      Significant contributors:
-      * NAME THE MAIN
-      * CONTRIBUTORS
-      * ON MiST's SIDE (OR OTHER SOURCE)
+  Main authors of the parts taken from SAM-Coupe_MiSTer:
 
-  LIST SOME MORE SIGNIFICANT / MAIN AUTHERS OF SUBMODULES
-  HAVE A LOOK AT THIS EXAMPLE HOW TO: https://github.com/sy2002/gbc4mega65/blob/master/AUTHORS
+  * T80 CPU core by Daniel Wallner, with later changes by Sorgelig
+  * SAA1099 sound chip by Sorgelig, based on code by Miguel Angel Rodriguez Jodar
+    and on SAASound by Dave Hooper
 
-Other than that and my own work, REPO SHORT NAME uses:
-------------------------------------------------------
+  The SAM Coupé ROM was written by Dr Andy Wright.
 
-DO NOT FORGET TO CREDIT EVERYTHING YOU USE FROM OTHER PEOPLE HERE
-THE FOLLOWING LIST NEEDS ALWAYS TO BE PART OF YOUR LIST:
-  
+Other than that and my own work, SAMCoupeMEGA65 uses:
+-----------------------------------------------------
+
   * MiSTer2MEGA65 by The MiSTer2MEGA65 Development Team
     https://github.com/sy2002/MiSTer2MEGA65
 
