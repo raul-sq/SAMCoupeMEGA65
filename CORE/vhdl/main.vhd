@@ -48,6 +48,9 @@ entity main is
       kb_key_num_i            : in  integer range 0 to 79;    -- cycles through all MEGA65 keys
       kb_key_pressed_n_i      : in  std_logic;                -- low active: debounced feedback: is kb_key_num_i pressed right now?
 
+      -- Keyboard layout: 0 = symbols, 1 = positions (see keyboard.vhd)
+      kb_positional_i         : in  std_logic;
+
       -- MEGA65 joysticks and paddles/mouse/potentiometers
       joy_1_up_n_i            : in  std_logic;
       joy_1_down_n_i          : in  std_logic;
@@ -155,7 +158,9 @@ begin
          key_num_i            => kb_key_num_i,
          key_pressed_n_i      => kb_key_pressed_n_i,
 
-         -- Matriz del SAM Coupe
+         positional_i         => kb_positional_i,
+
+         -- SAM Coupe matrix
          row_sel_i            => kbd_row,
          key_data_o           => key_data,
          nmi_o                => nmi
