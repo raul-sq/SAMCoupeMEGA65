@@ -1,64 +1,78 @@
-MiSTer2MEGA65
-=============
+SAM Coupé for MEGA65
+====================
 
-MiSTer2MEGA65 is a framework to simplify porting MiSTer cores to the MEGA65.
+A port of the [MiSTer SAM Coupé core](https://github.com/MiSTer-devel/SAM-Coupe_MiSTer)
+to the [MEGA65](https://mega65.org), built with the
+[MiSTer2MEGA65](https://github.com/sy2002/MiSTer2MEGA65) framework.
 
-![Title Image](doc/wiki/assets/MiSTer2MEGA65-Title.png)
+The SAM Coupé is a British Z80 home computer released in 1989 by Miles Gordon
+Technology, with 16-colour graphics, a 128-colour palette and six-channel
+stereo sound.
 
-Learn more by
-[watching this YouTube video](https://youtu.be/9Ib7z64z9N4)
-and get started by reading the
-[MiSTer2MEGA65 Wiki](https://github.com/sy2002/MiSTer2MEGA65/wiki).
+**Status: early alpha.** The core boots to SAM BASIC on a real MEGA65 R6.
+There is no disk support yet.
 
-TL;DR
------
+Download
+--------
 
-1. Scroll up and press the "Use this template" button to start a new
-   MiSTer2MEGA65 project. Then fork the MiSTer core you want to port
-   and make it a Git submodule of your newly created project.
+Get the `.cor` file from the
+[releases page](https://github.com/raul-sq/SAMCoupeMEGA65/releases).
+It is for **MEGA65 R6 boards only**.
 
-2. Wrap the MiSTer core inside `CORE/vhdl/main.vhd` while
-   adjusting the clocks in `CORE/vhdl/clk.vhd`. Provide RAMs, ROMs and other
-   devices in `CORE/vhdl/mega65.vhd` and wire everything correctly.
+Installation
+------------
 
-3. Configure your core's behavior, including how the start screen looks like,
-   what ROMs should be loaded (and where to), the abilities of the
-   <kbd>Help</kbd> menu and more in `CORE/vhdl/config.vhd` and in
-   `CORE/vhdl/globals.vhd`.
+1. Copy the `.cor` file to the root of your SD card.
+2. Hold <kbd>NO SCROLL</kbd> while powering on the MEGA65.
+3. Flash the file to a free slot from 1 to 7. Do not use slot 0.
+4. Start the core and press <kbd>Space</kbd> on the welcome screen.
 
-**DONE** your core is ported to MEGA65! :-)
+What works
+----------
 
-*Obviously, this is a shameless exaggeration of how easy it is to work with
-MiSTer2MEGA65, but you get the gist of it.*
+- SAM Coupé with 512 KB of RAM, booting to SAM BASIC
+- MODE 4 graphics and the 128-colour palette
+- SAA1099 sound
+- MEGA65 keyboard (provisional layout)
 
-Getting started, detailed documentation and support
----------------------------------------------------
+Roadmap
+-------
 
-1. You might want to start your journey
-  [here](https://github.com/sy2002/MiSTer2MEGA65/wiki/1.-What-is-MiSTer2MEGA65)
-  and then follow the reading track that is pointed out in the
-  respective chapters.
+- Keyboard layout where each key types the symbol printed on it
+- Help pages for the SAM Coupé
+- Disk images from the SD card, mounted from the <kbd>HELP</kbd> menu
+- Real SAM Coupé disks in the internal floppy drive
 
-2. Run through this tutorial: https://files.mega65.org?ar=898d573b-d30d-4438-8893-09455bd16400
+Keyboard (provisional)
+----------------------
 
-3. Choose the MiSTer core you want to port here: https://mister-devel.github.io/MkDocs_MiSTer/
+| MEGA65 | SAM Coupé |
+|---|---|
+| F1, F3, F5, F7, F9, F11, F13 | F1 to F7 |
+| £, CLR/HOME, `*` | F8, F9, F0 |
+| MEGA | SYMBOL |
+| ALT | EDIT |
+| CTRL | CNTRL |
+| ESC or RUN/STOP | ESC |
+| INST/DEL | DELETE |
+| `@` | `"` |
+| `/` | INV |
+| SHIFT + `-` | `/` |
+| SHIFT + `+` | `*` |
+| RESTORE | NMI |
+| HELP | Options menu (still the framework's demo menu) |
 
-4. Use [The Ultimate MiSTer2MEGA65 Porting Guide](https://github.com/sy2002/MiSTer2MEGA65/wiki/The-Ultimate-MiSTer2MEGA65-Porting-Guide) to do the actual work. The guide contains all steps "From Zero to Hero".
+Credits
+-------
 
-Status of the framework
------------------------
+- **Author of the port:** Raúl Santos Quirós ([raul-sq](https://github.com/raul-sq))
+- **Contributor:** Claude (Anthropic)
+- **SAM Coupé MiSTer core:** Sorgelig
+- **MiSTer2MEGA65 framework:** sy2002 and MJoergen
+- **SAM Coupé ROM:** Dr Andy Wright
 
-**The MiSTer2MEGA (M2M) framework is stable and ready for being used.**
-The reference implementation of the M2M framework is the
-[Commodore 64 for MEGA65](https://github.com/MJoergen/C64MEGA65).
-Additionally there is already a decent amount of cores that are based on the M2M framework.
-Head to the [Alternate MEGA65 cores](https://cores.mega65.org) website to learn more.
+License
+-------
 
-[The Ultimate MiSTer2MEGA65 Porting Guide](https://github.com/sy2002/MiSTer2MEGA65/wiki/The-Ultimate-MiSTer2MEGA65-Porting-Guide)
-is very comprehensive - if you miss something or have questions, contact us on Discord.
-
-The [Commodore 64 for MEGA65](https://github.com/MJoergen/C64MEGA65) is the reference implementation
-of the M2M framework and [The Ultimate MiSTer2MEGA65 Porting Guide](https://github.com/sy2002/MiSTer2MEGA65/wiki/The-Ultimate-MiSTer2MEGA65-Porting-Guide) uses it heavily to provide you with examples. Don't hesitate to take code snippets from the
-[Commodore 64 for MEGA65](https://github.com/MJoergen/C64MEGA65) for your own projects.
-nd join the
-[friendly MEGA65 community on Discord](https://discord.com/channels/719326990221574164/1177364456896999485).
+GPL v3. See [LICENSE](LICENSE). Some files carry their own compatible
+licenses, as stated in their headers.
