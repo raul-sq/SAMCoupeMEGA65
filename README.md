@@ -17,7 +17,15 @@ Download
 
 Get the `.cor` file from the
 [releases page](https://github.com/raul-sq/SAMCoupeMEGA65/releases).
-It is for **MEGA65 R6 boards only**.
+Choose the file for your board:
+
+| Board | Machines | File |
+|---|---|---|
+| R6 | sold since 2024 | `...-R6.cor` |
+| R3, R3A | sold before 2024 | `...-R3.cor` (first shipped with V0.2) |
+
+There are no prebuilt cores for the R4 and R5 development boards, but the Vivado
+projects are included. Ask if you need one.
 
 Installation
 ------------
@@ -33,34 +41,72 @@ What works
 - SAM Coupé with 512 KB of RAM, booting to SAM BASIC
 - MODE 4 graphics and the 128-colour palette
 - SAA1099 sound
-- MEGA65 keyboard (provisional layout)
+- MEGA65 keyboard: each key types the symbol printed on it
+- Options menu with HDMI modes, keyboard layout and help pages
 
 Roadmap
 -------
 
-- Keyboard layout where each key types the symbol printed on it
-- Help pages for the SAM Coupé
 - Disk images from the SD card, mounted from the <kbd>HELP</kbd> menu
 - Real SAM Coupé disks in the internal floppy drive
 
-Keyboard (provisional)
-----------------------
+Keyboard
+--------
+
+By default, each key types the character that the MEGA65 itself types with it.
+These are the keys that work differently or have another name on the SAM Coupé:
 
 | MEGA65 | SAM Coupé |
 |---|---|
-| F1, F3, F5, F7, F9, F11, F13 | F1 to F7 |
-| £, CLR/HOME, `*` | F8, F9, F0 |
+| F1 to F9, SHIFT + F9 (F10) | F1 to F9, F0 |
 | MEGA | SYMBOL |
 | ALT | EDIT |
 | CTRL | CNTRL |
 | ESC or RUN/STOP | ESC |
 | INST/DEL | DELETE |
-| `@` | `"` |
-| `/` | INV |
-| SHIFT + `-` | `/` |
-| SHIFT + `+` | `*` |
+| CLR/HOME | INV |
 | RESTORE | NMI |
-| HELP | Options menu (still the framework's demo menu) |
+| HELP | Options menu |
+
+Some characters need SHIFT or MEGA:
+
+| Key | SHIFT | MEGA |
+|---|---|---|
+| `:` | `[` | `{` |
+| `;` | `]` | `}` |
+| `,` | `<` | `~` |
+| `.` | `>` | <code>&#124;</code> |
+| `/` | `?` | `\` |
+
+Software that reads the keyboard directly may expect the original key positions. For
+that, choose **SAM key positions** in the options menu. In this layout, F1, F3, F5 ...
+F13 are F1 to F7, `£`, CLR/HOME and `*` are F8, F9 and F0, `@` is `"` and `/` is INV.
+
+Joysticks
+---------
+
+Both ports are connected. Like on the SAM Coupé, they work like number keys:
+
+| | Left | Right | Down | Up | Fire |
+|---|---|---|---|---|---|
+| Port 1 | 6 | 7 | 8 | 9 | 0 |
+| Port 2 | 1 | 2 | 3 | 4 | 5 |
+
+Both can also be read as a Kempston joystick. The joysticks are not tested on real
+hardware yet.
+
+Building
+--------
+
+You need Vivado and a recursive clone. The zip files from GitHub do not contain the
+submodules.
+
+```
+git clone --recursive https://github.com/raul-sq/SAMCoupeMEGA65
+```
+
+Then open `CORE/CORE-R6.xpr` or `CORE/CORE-R3.xpr` and generate the bitstream. On
+Windows, the script that builds the firmware runs in WSL.
 
 Credits
 -------
